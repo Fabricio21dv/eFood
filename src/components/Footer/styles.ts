@@ -2,7 +2,7 @@ import styled from 'styled-components'
 import { cores } from '../../styles'
 
 export const ContainerFooter = styled.section`
-  background-color: ${cores.salmao};
+  background-color: ${cores.bege};
 `
 
 export const Logo = styled.img`

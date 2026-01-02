@@ -1,27 +1,9 @@
-import { ButtonContainer, ButtonLink } from './styles'
+import { Botao } from './styles'
 
-type Props = {
-  type: 'button' | 'link'
-  title: string
-  to?: string
-  onClick?: () => void
-  children: string
+type ButtonProps = {
+  children: React.ReactNode
 }
 
-const Button = ({ type, title, to, onClick, children }: Props) => {
-  if (type === 'button') {
-    return (
-      <ButtonContainer type="button" title={title} onClick={onClick}>
-        {children}
-      </ButtonContainer>
-    )
-  }
-
-  return (
-    <ButtonLink to={to as string} title={title}>
-      {children}
-    </ButtonLink>
-  )
-}
+const Button = ({ children }: ButtonProps) => <Botao>{children}</Botao>
 
 export default Button

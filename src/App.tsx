@@ -1,26 +1,19 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-
-import Header from './components/Header'
+import { Provider } from 'react-redux'
+import { BrowserRouter } from 'react-router-dom'
 import { GlobalCss } from './styles'
-import Home from './pages/Home'
-import Footer from './components/Footer'
-
-const rotas = createBrowserRouter([
-  {
-    path: '/',
-    element: <Home />
-  }
-])
+import Rotas from './routes'
+import './fonts.css'
+import { store } from './store'
 
 function App() {
   return (
     <>
-      <GlobalCss />
-      <Header />
-      <div className="container">
-        <RouterProvider router={rotas} />
-      </div>
-      <Footer />
+      <Provider store={store}>
+        <BrowserRouter>
+          <GlobalCss />
+          <Rotas />
+        </BrowserRouter>
+      </Provider>
     </>
   )
 }

@@ -1,4 +1,5 @@
-class Game {
+class Restaurants {
+  classification: string
   description: string
   image: string
   infos: string[]
@@ -7,17 +8,19 @@ class Game {
 
   constructor(
     id: number,
+    classification: string,
     description: string,
-    title: string,
     image: string,
-    infos: string[]
+    infos: string[],
+    title: string
   ) {
     this.id = id
+    this.classification = classification
     this.description = description
     this.image = image
-    this.title = title
     this.infos = infos
+    this.title = title
   }
 }
 
-export default Game
+export default Restaurants
