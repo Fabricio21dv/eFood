@@ -1,15 +1,14 @@
-import type { ReactNode } from 'react'
-import { TagContainer, TagText } from './styles'
+import { ReactNode } from 'react'
+
+import { TagContainer } from './styles'
 
 export type Props = {
-  size?: 'small' | 'big'
+  position?: 'primary' | 'secondary'
   children: ReactNode
 }
 
-const Tag = ({ children, size = 'small' }: Props) => (
-  <TagContainer size={size}>
-    <TagText>{children}</TagText>
-  </TagContainer>
+const Tag = ({ children, position }: Props) => (
+  <TagContainer position={position}>{children}</TagContainer>
 )
 
 export default Tag

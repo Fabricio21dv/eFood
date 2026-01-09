@@ -1,20 +1,20 @@
-import { Provider } from 'react-redux'
 import { BrowserRouter } from 'react-router-dom'
+import { Provider } from 'react-redux'
+
 import { GlobalCss } from './styles'
 import Rotas from './routes'
-import './fonts.css'
-import { store } from './store'
+import Footer from './components/Footer'
+import { store } from './stores'
 
 function App() {
   return (
-    <>
-      <Provider store={store}>
-        <BrowserRouter>
-          <GlobalCss />
-          <Rotas />
-        </BrowserRouter>
-      </Provider>
-    </>
+    <Provider store={store}>
+      <BrowserRouter>
+        <GlobalCss />
+        <Rotas />
+        <Footer />
+      </BrowserRouter>
+    </Provider>
   )
 }
 

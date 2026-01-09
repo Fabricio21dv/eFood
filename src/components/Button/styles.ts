@@ -1,13 +1,28 @@
-import styled from 'styled-components'
-import { cores } from '../../styles'
+import { Link } from 'react-router-dom'
 
-export const Botao = styled.div`
-  background-color: ${cores.bege};
-  color: ${cores.rosa};
+import styled from 'styled-components'
+import { Cores } from '../../styles'
+
+export const ButtonDefault = styled.button`
+  width: 70px;
+  height: 16px;
+  font-weight: 700;
   font-size: 14px;
-  padding: 4px 84px;
-  max-width: 304px;
-  width: 100%;
+  text-align: center;
+  color: ${Cores.laranjaMedio};
+  background-color: ${Cores.laranja};
+  cursor: pointer;
+`
+
+export const ButtonLink = styled(Link)`
   display: block;
-  margin: 0 auto;
+  text-decoration: none;
+  width: 82px;
+  height: 24px;
+  padding: 4px 6px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  color: ${Cores.laranjaMedio};
+  background-color: ${Cores.laranja};
 `

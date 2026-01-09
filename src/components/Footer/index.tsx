@@ -1,35 +1,28 @@
-import { ContainerFooter, Logo, ListLogos, TextFooter } from './styles'
 import logo from '../../assets/images/logo.svg'
-import instagramLogo from '../../assets/images/instagram.png'
-import twitterLogo from '../../assets/images/twitter.png'
-import facebookLogo from '../../assets/images/fb.png'
+import instagram from '../../assets/images/instagram.svg'
+import facebook from '../../assets/images/facebook.svg'
+import twitter from '../../assets/images/twitter.svg'
+
+import * as S from './styles'
 
 const Footer = () => (
-  <ContainerFooter>
-    <Logo src={logo} alt="Efood" />
-    <ListLogos>
-      <li>
-        <a href="#">
-          <img src={instagramLogo} alt="Instagram" />
-        </a>
-      </li>
-      <li id="twitter">
-        <a href="#">
-          <img src={twitterLogo} alt="twitter" />
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <img src={facebookLogo} alt="facebook" />
-        </a>
-      </li>
-    </ListLogos>
-    <TextFooter>
-      A efood é uma plataforma para divulgação de estabelecimentos, a
-      responsabilidade pela entrega, qualidade dos produtos é toda do
-      estabelecimento contratado.
-    </TextFooter>
-  </ContainerFooter>
+  <S.ContainerFooter>
+    <S.ContainerLogo>
+      <img src={logo} alt="logo" />
+    </S.ContainerLogo>
+    <S.ContainerSocial>
+      <img src={instagram} alt="instagram" />
+      <img src={facebook} alt="facebook" />
+      <img src={twitter} alt="twitter" />
+    </S.ContainerSocial>
+    <S.ContainerText>
+      <p>
+        A efood é uma plataforma para divulgação de estabelecimentos, a
+        responsabilidade pela entrega, qualidade <br /> dos produtos é toda do
+        estabelecimento contratado.
+      </p>
+    </S.ContainerText>
+  </S.ContainerFooter>
 )
 
 export default Footer

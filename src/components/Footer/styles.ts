@@ -1,34 +1,29 @@
 import styled from 'styled-components'
-import { cores } from '../../styles'
+import { Cores } from '../../styles'
 
-export const ContainerFooter = styled.section`
-  background-color: ${cores.bege};
+export const ContainerFooter = styled.footer`
+  background-color: ${Cores.laranjaMedio};
+  text-align: center;
 `
 
-export const Logo = styled.img`
-  display: block;
-  margin: 0 auto;
+export const ContainerLogo = styled.div`
   padding-top: 40px;
+  padding-bottom: 32.5px;
 `
+export const ContainerSocial = styled.div`
+  margin-bottom: 80px;
 
-export const ListLogos = styled.ul`
-  display: flex;
-  list-style: none;
-  justify-content: center;
-  padding-top: 32px;
-
-  #twitter {
-    margin: 0 8px;
+  img:nth-of-type(2) {
+    padding: 0 8px;
   }
 `
 
-export const TextFooter = styled.p`
-  color: ${cores.rosa};
-  font-size: 10px;
-  width: 480px;
-  text-align: center;
-  display: block;
-  margin: 0 auto;
-  padding-top: 80px;
+export const ContainerText = styled.div`
   padding-bottom: 40px;
+
+  p {
+    font-size: 10px;
+    color: ${Cores.laranja};
+    text-align: center;
+  }
 `

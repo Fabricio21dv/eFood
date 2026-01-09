@@ -1,44 +1,41 @@
-import { useEffect, useState } from 'react'
-import Footer from '../../components/Footer'
-import Header from '../../components/Header'
-import RestaurantList from '../../components/List'
-export type CardapioItem = {
+import { HeaderPrincipal } from '../../components/Header'
+import Productlist from '../../components/ProductList'
+
+import { useGetRestaurantArrayQuery } from '../../services/api'
+
+export type MenuFood = {
+  foto: string
+  preco: number
   id: number
   nome: string
   descricao: string
-  preco: number
   porcao: string
-  foto: string
-  quantidade: number
 }
-export type Restaurants = {
-  foto: string
-  infos: string[]
+
+export type Food = {
   id: number
   titulo: string
-  destacado: boolean
+  destacado?: boolean
   tipo: string
-  avaliacao: string
+  avaliacao: number
   descricao: string
   capa: string
-  cardapio: CardapioItem[]
+  cardapio: MenuFood[]
 }
 
 const Home = () => {
-  const [restaurants, setRestaurants] = useState<Restaurants[]>([])
+  const { data: restaurantes } = useGetRestaurantArrayQuery()
 
-  useEffect(() => {
-    fetch('https://fake-api-tau.vercel.app/api/efood/restaurantes')
-      .then((resposta) => resposta.json())
-      .then((resposta) => setRestaurants(resposta))
-  }, [])
+  if (restaurantes) {
+    return (
+      <>
+        <HeaderPrincipal />
+        <Productlist foods={restaurantes} />
+      </>
+    )
+  }
 
-  return (
-    <>
-      <Header />
-      <RestaurantList restaurants={restaurants} />
-      <Footer />
-    </>
-  )
+  return <h4>Carregando...</h4>
 }
+
 export default Home

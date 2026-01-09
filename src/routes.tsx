@@ -1,13 +1,13 @@
-import { Routes, Route } from 'react-router-dom'
-
+import { Route, Routes } from 'react-router-dom'
 import Home from './pages/Home'
-import Perfil from './pages/Perfil'
+import SaibaMais from './pages/SaibaMais'
+import Checkout from './pages/Checkout'
 
 const Rotas = () => (
   <Routes>
     <Route path="/" element={<Home />} />
-    <Route path="/perfil/:id" element={<Perfil />} />
+    <Route path="/saibamais/:id" element={<SaibaMais />} />
+    <Route path="/saibamais/:id/checkout" element={<Checkout />} />
   </Routes>
 )
-
 export default Rotas

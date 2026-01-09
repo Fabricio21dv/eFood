@@ -1,22 +1,53 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
-import Cardapio from '../models/Cardapio'
-import Checkout from '../models/Checkout'
+import { Food } from '../pages/Home'
+
+type Product = {
+  id: number
+  price: number
+}
+
+type PurchasePayload = {
+  products: Product[]
+  delivery: {
+    receiver: string
+    adress: {
+      description: string
+      city: string
+      zipCode: string
+      number: number
+      complement: string
+    }
+  }
+  payment: {
+    card: {
+      name: string
+      number: string
+      code: number
+      expires: {
+        month: number
+        year: number
+      }
+    }
+  }
+}
+
+type PurchaseResponse = {
+  orderId: string
+}
 
 const api = createApi({
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://fake-api-tau.vercel.app/api/efood'
+    baseUrl: 'https://api-ebac.vercel.app/api/efood'
   }),
   endpoints: (builder) => ({
-    getCardapio: builder.query<Cardapio[], void>({
-      query: () => `/restaurantes`
+    getRestaurantArray: builder.query<Food[], void>({
+      query: () => 'restaurantes'
     }),
-
-    getRestaurante: builder.query<Cardapio, string>({
-      query: (id) => `/restaurantes/${id}`
+    getRestaurant: builder.query<Food, string>({
+      query: (id) => `restaurantes/${id}`
     }),
-
-    purchase: builder.mutation<any, Checkout>({
+    purchase: builder.mutation<PurchaseResponse, PurchasePayload>({
       query: (body) => ({
         url: 'checkout',
         method: 'POST',
@@ -27,8 +58,8 @@ const api = createApi({
 })
 
 export const {
-  useGetCardapioQuery,
-  useGetRestauranteQuery,
+  useGetRestaurantArrayQuery,
+  useGetRestaurantQuery,
   usePurchaseMutation
 } = api
 

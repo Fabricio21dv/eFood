@@ -1,81 +1,79 @@
 import { useDispatch, useSelector } from 'react-redux'
-import {
-  Overlay,
-  BotaoCart,
-  CartContainer,
-  Quantity,
-  SideBar,
-  Prices,
-  Title,
-  Lixeira,
-  CartItem
-} from './styles'
-import Checkout from '../Checkout'
-import type { RootReducer } from '../../store'
-import lixeira from '../../assets/images/trash.png'
-import { close, openOrder, remove } from '../../store/reducers/Cart'
-import { formataPreco } from '../../utils/formatters'
+import { useState } from 'react'
+
+import Checkout from '../../pages/Checkout'
+
+import { RootReducer } from '../../stores'
+import { close, removeToCart } from '../../stores/reducers/cart'
+import { formataValor, totalPrice } from '../../utils'
+
+import * as S from './styles'
 
 const Cart = () => {
-  const { isOpen, items, isOrder } = useSelector(
+  const { isOpen, itemsCardapio } = useSelector(
     (state: RootReducer) => state.cart
   )
+  const [finish, setFinish] = useState(false)
+
   const dispatch = useDispatch()
 
   const closeCart = () => {
     dispatch(close())
   }
-  const removeItem = (id: number) => dispatch(remove(id))
 
-  const abrirPedido = () => {
-    if (items.length > 0) {
-      dispatch(openOrder())
-    } else {
-      closeCart()
-      alert('Seu carrinho está vazio')
-    }
-  }
-
-  const getTotalPrice = () => {
-    return items.reduce((acc, item) => {
-      return acc + item.preco * (item.quantidade || 1)
-    }, 0)
-  }
-
-  if (isOrder) {
-    return <Checkout />
-  }
-
-  if (!isOpen) {
-    return null
+  const removerProduct = (id: number) => {
+    dispatch(removeToCart(id))
   }
 
   return (
-    <CartContainer className={isOpen ? 'is-open' : ''}>
-      <Overlay onClick={closeCart} />
-      <SideBar>
-        <ul>
-          {items.map((item) => (
-            <CartItem key={item.id}>
-              <img className="product-image" src={item.foto} alt={item.nome} />
-              <div>
-                <Title>{item.nome}</Title>
-                <span>{formataPreco(item.preco)}</span>
-              </div>
-              <button type="button" onClick={() => removeItem(item.id)}>
-                <Lixeira src={lixeira} alt="Remover item do carrinho" />
-              </button>
-              {item.quantidade > 1 && <Quantity>{item.quantidade}x</Quantity>}
-            </CartItem>
-          ))}
-        </ul>
-        <Prices>
-          <p>Valor total:</p>
-          <p>{formataPreco(getTotalPrice())}</p>
-        </Prices>
-        <BotaoCart onClick={abrirPedido}>Continuar com a entrega</BotaoCart>
-      </SideBar>
-    </CartContainer>
+    <S.CartContainer className={isOpen ? 'is-open' : ''}>
+      <S.Overlay onClick={closeCart} />
+      <S.AsideContainer>
+        {!finish ? (
+          <>
+            <ul>
+              {itemsCardapio.length > 0 ? (
+                itemsCardapio.map((card, idx) => (
+                  <S.CartItem key={`${card.id}-${idx}`}>
+                    <img src={card.foto} alt={card.nome} />
+                    <div>
+                      <h3>{card.nome}</h3>
+                      <p>{formataValor(card.preco)}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removerProduct(card.id)}
+                    />
+                  </S.CartItem>
+                ))
+              ) : (
+                <li className="emptyText">Não há produtos no Carrinho</li>
+              )}
+            </ul>
+            <S.ContainerPrices>
+              {itemsCardapio.length > 0 && (
+                <>
+                  <p>
+                    Valor total{' '}
+                    <span>{formataValor(totalPrice(itemsCardapio))} </span>
+                  </p>
+                  <button
+                    onClick={() => {
+                      setFinish(!finish)
+                    }}
+                    type="button"
+                  >
+                    Continuar com a entrega
+                  </button>
+                </>
+              )}
+            </S.ContainerPrices>
+          </>
+        ) : (
+          <Checkout onClick={() => setFinish(!finish)} />
+        )}
+      </S.AsideContainer>
+    </S.CartContainer>
   )
 }
 
